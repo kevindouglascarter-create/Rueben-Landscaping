@@ -1661,9 +1661,6 @@
 
             <!-- SLIDE 2 OF 3: FULL-BLEED OVERLAY PHOTO GALLERY -->
             <div class="alz-slide" id="slideGallery" role="tabpanel" aria-label="Photo Gallery">
-              <header class="alz-topband">
-                <h2 class="alz-topband-title" id="galleryTopName">Ruben Landscaping</h2>
-              </header>
               <div class="alz-gal" id="galleryContainer">
                 <div class="alz-gal-main" id="galleryMain" role="button" tabindex="0" aria-label="Next gallery photo">
                   <img class="alz-gal-img" id="galleryMainImg" alt="" draggable="false" />
@@ -1679,9 +1676,6 @@
 
             <!-- SLIDE 3 OF 3: GET A FREE QUOTE -->
             <div class="alz-slide" id="slideQuote" role="tabpanel" aria-label="Get a Free Quote">
-              <header class="alz-topband">
-                <h2 class="alz-topband-title" id="quoteTopName">Ruben Landscaping</h2>
-              </header>
               <div class="alz-quote-body" id="quoteBody"></div>
             </div>
 
@@ -1857,7 +1851,7 @@
 
       servicesMode: "graphic", // "graphic" or "text-grid"
       servicesGraphicDesktopUrl: "ruben-services-centered.webp",
-      servicesGraphicUrl: "images/ruben-landscaping-1-.webp",
+      servicesGraphicUrl: "ruben-services-centered.webp",
       servicesMobileSlices: null,
       servicesMobileSplit: null,
       services: [
@@ -2186,7 +2180,6 @@
       // -----------------------------------------------------------------------
       var slideServices = document.getElementById('slideServices');
       function renderServices() {
-        var topBandHtml = '<header class="alz-topband"><h2 class="alz-topband-title" id="servicesTopName">' + escapeHtml(cfg.businessName) + '</h2></header>';
         var useGraphic = cfg.servicesMode === 'graphic' && (cfg.servicesGraphicDesktopUrl || cfg.servicesGraphicUrl);
         if (useGraphic) {
           var isMob = isMobileOrPortraitMode();
@@ -2204,7 +2197,6 @@
               return '<li>' + escapeHtml(item) + '</li>';
             }).join('');
             slideServices.innerHTML =
-              topBandHtml +
               '<div class="alz-services-graphic-wrap">' +
                 '<div class="alz-srv-mob-card">' +
                   '<div class="alz-srv-mob-head">' +
@@ -2224,7 +2216,6 @@
               '</div>';
           } else if (isMob && cfg.servicesMobileSlices) {
             slideServices.innerHTML =
-              topBandHtml +
               '<div class="alz-services-graphic-wrap">' +
                 buildMobileSlicesHtml(src, cfg.servicesMobileSlices) +
               '</div>';
@@ -2234,7 +2225,6 @@
               if (existingImg.src !== src) existingImg.src = src;
             } else {
               slideServices.innerHTML =
-                topBandHtml +
                 '<div class="alz-services-graphic-wrap">' +
                   '<img class="alz-services-art" src="' + escapeHtml(src) + '" alt="' + escapeHtml(cfg.businessName + ' Services') + '" draggable="false" />' +
                 '</div>';
@@ -2253,7 +2243,6 @@
             );
           }).join('');
           slideServices.innerHTML =
-            '<header class="alz-topband"><h2 class="alz-topband-title">' + escapeHtml(cfg.businessName) + '</h2></header>' +
             '<div class="alz-services-textgrid">' +
               '<ul class="alz-services-bullets">' + bulletsHtml + '</ul>' +
               '<div class="alz-services-cards">' + cardsHtml + '</div>' +
