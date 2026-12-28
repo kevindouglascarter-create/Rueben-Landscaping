@@ -6,24 +6,41 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies root static assets and src/assets into dist/ so both GitHub Pages
+      // root deployments and Vite production builds resolve every image cleanly.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'copy-static-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
           const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          if (fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, path.resolve(distDir, 'src/assets'), {recursive: true, force: true});
+          }
+          const rootAssets = [
+            'images',
+            'favicon.png',
+            'ruben-services-centered.webp',
+            'ruben-services-lawn.webp',
+            'turf-tracer-wide.jpg',
+            'CNAME',
+            '.nojekyll',
+          ];
+          for (const asset of rootAssets) {
+            const from = path.resolve(__dirname, asset);
+            if (fs.existsSync(from)) {
+              fs.cpSync(from, path.resolve(distDir, asset), {recursive: true, force: true});
+            }
           }
         },
       },
