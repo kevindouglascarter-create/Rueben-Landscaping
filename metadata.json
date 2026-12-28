@@ -1,0 +1,6 @@
+{
+  "name": "Ruben Landscaping",
+  "description": "Ruben Landscaping in Knoxville, TN: mowing, trimming, mulch, retaining walls & hardscapes. Licensed & insured. Call (865) 740-6975 for a free quote.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
