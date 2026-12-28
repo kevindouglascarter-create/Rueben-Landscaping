@@ -113,7 +113,7 @@
       --topband-text: #F5B800;
       --sbar: #111111;
       --action: #22C55E;
-      --nav-hl: #F5B800;
+      --nav-hl: #22C55E;
       --pill: #0a0703;
       --nav: #000000;
       --home-bg: #000000;
@@ -1233,34 +1233,6 @@
       }
     }
 
-    .alz-mt-dots {
-      grid-column: 2;
-      justify-self: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: calc(7 * var(--px));
-    }
-
-    html.alz-m .alz-mt-dots {
-      gap: calc(6 * var(--px));
-    }
-
-    .alz-mt-dot {
-      width: calc(8.5 * var(--px));
-      height: calc(8.5 * var(--px));
-      padding: 0;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-
-    .alz-mt-dot.is-active {
-      width: calc(22 * var(--px));
-      background: var(--nav-hl);
-    }
-
     /* =========================================================================
        BLACK 2-BUTTON BOTTOM NAVIGATION BAR (94px -- NO GLOW)
        Desktop: Centered equidistant inside 730px container
@@ -1747,7 +1719,7 @@
             </a>
           </div>
 
-          <!-- 3. Desktop Slide Switcher (order: 100; solid-icon Gallery | dots | Quote) -->
+          <!-- 3. Legacy Back Slide Switcher (hidden; unified #mtNavBar used on all pages) -->
           <div class="alz-sbar" id="slideSwitcher" aria-label="Slide Switcher">
             <div class="alz-sbar-inner">
               <button type="button" class="alz-sbar-btn is-gallery" id="sbarGalleryBtn" aria-pressed="false">
@@ -1756,15 +1728,6 @@
                 </svg>
                 <span>Gallery</span>
               </button>
-
-              <div class="alz-sbar-mid">
-                <div class="alz-sbar-dots" id="sbarDots" role="tablist" aria-label="All 4 pages">
-                  <button type="button" class="alz-sbar-dot" data-page="0" aria-label="Home"></button>
-                  <button type="button" class="alz-sbar-dot is-active" data-page="1" aria-label="Services" aria-current="page"></button>
-                  <button type="button" class="alz-sbar-dot" data-page="2" aria-label="Gallery"></button>
-                  <button type="button" class="alz-sbar-dot" data-page="3" aria-label="Quote"></button>
-                </div>
-              </div>
 
               <button type="button" class="alz-sbar-btn is-quote" id="sbarQuoteBtn" aria-pressed="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1780,8 +1743,8 @@
     </div>
 
     <!-- ===================================================================
-         MOBILE & TABLET TOP NAVIGATION ROW (Gallery | 4 Dots | Quote)
-         Hidden on Desktop; unified across all 4 pages on Mobile & Tablet.
+         UNIFIED TOP NAVIGATION ROW (Gallery | Quote)
+         Displayed across all 4 pages on Desktop, Tablet, and Mobile.
          =================================================================== -->
     <div class="alz-mt-bar" id="mtNavBar" aria-label="Gallery and Quote Navigation">
       <div class="alz-mt-bar-inner">
@@ -1791,13 +1754,6 @@
           </svg>
           <span>Gallery</span>
         </button>
-
-        <div class="alz-mt-dots" id="mtNavDots" role="tablist" aria-label="All 4 pages">
-          <button type="button" class="alz-mt-dot is-active" data-page="0" aria-label="Home" aria-current="page"></button>
-          <button type="button" class="alz-mt-dot" data-page="1" aria-label="Services"></button>
-          <button type="button" class="alz-mt-dot" data-page="2" aria-label="Gallery"></button>
-          <button type="button" class="alz-mt-dot" data-page="3" aria-label="Quote"></button>
-        </div>
 
         <button type="button" class="alz-mt-pill is-quote" id="mtQuoteBtn" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2092,7 +2048,7 @@
       backPanelColor: "#0A0A0A",       // Back-of-Card Panels
       topBandColor: "#0f6b3e",         // Branded Header Bar Background (Services, Gallery, Quote)
       topBandTextColor: "#F5B800",     // Branded Header Bar Gold Text
-      navHighlightColor: "#F5B800",    // Unified Gold Highlight (Active Pills, Circles & Dots)
+      navHighlightColor: "#22C55E",    // Unified Green Highlight (Active Pills & Nav Circles)
       slideSwitcherColor: "#111111",   // Switcher / Mobile-Tablet Top Nav Bar
       actionCircleColor: "#22C55E"     // Quote Action Circles
     };
@@ -2675,10 +2631,8 @@
       var navServicesBtn = document.getElementById('navServicesBtn');
       var mtGalleryBtn = document.getElementById('mtGalleryBtn');
       var mtQuoteBtn = document.getElementById('mtQuoteBtn');
-      var mtNavDots = Array.prototype.slice.call(document.querySelectorAll('.alz-mt-dot'));
       var sbarGalleryBtn = document.getElementById('sbarGalleryBtn');
       var sbarQuoteBtn = document.getElementById('sbarQuoteBtn');
-      var sbarDots = Array.prototype.slice.call(document.querySelectorAll('.alz-sbar-dot'));
 
       var isBack = false;
       var activeSlide = 0;
@@ -2689,7 +2643,6 @@
         var servicesActive = isBack && activeSlide === 0;
         var galleryActive = isBack && activeSlide === 1;
         var quoteActive = isBack && activeSlide === 2;
-        var activePage = !isBack ? 0 : (activeSlide + 1);
 
         navHomeBtn.classList.toggle('is-active', homeActive);
         navHomeBtn.setAttribute('aria-pressed', homeActive ? 'true' : 'false');
@@ -2712,18 +2665,6 @@
           mtQuoteBtn.classList.toggle('is-active', quoteActive);
           mtQuoteBtn.setAttribute('aria-pressed', quoteActive ? 'true' : 'false');
         }
-        sbarDots.forEach(function (dot, idx) {
-          var on = idx === activePage;
-          dot.classList.toggle('is-active', on);
-          if (on) dot.setAttribute('aria-current', 'page');
-          else dot.removeAttribute('aria-current');
-        });
-        mtNavDots.forEach(function (dot, idx) {
-          var on = idx === activePage;
-          dot.classList.toggle('is-active', on);
-          if (on) dot.setAttribute('aria-current', 'page');
-          else dot.removeAttribute('aria-current');
-        });
       }
 
       function setBackSlide(index) {
@@ -2807,7 +2748,7 @@
         navigateToPage(1);
       });
 
-      // Mobile & Tablet Top Row navigation handlers (Gallery, Quote, and 4 pagination dots)
+      // Unified Top Row navigation handlers (Gallery & Quote pills)
       if (mtGalleryBtn) {
         mtGalleryBtn.addEventListener('click', function () {
           navigateToPage(2);
@@ -2820,14 +2761,7 @@
         });
       }
 
-      mtNavDots.forEach(function (dot) {
-        dot.addEventListener('click', function () {
-          var pageIdx = parseInt(dot.getAttribute('data-page'), 10);
-          if (!isNaN(pageIdx)) navigateToPage(pageIdx);
-        });
-      });
-
-      // Desktop Slide Switcher controls (Gallery & Quote pills + 3 dots)
+      // Legacy back switcher handlers (kept synced)
       if (sbarGalleryBtn) {
         sbarGalleryBtn.addEventListener('click', function () {
           setBackSlide(1);
@@ -2839,13 +2773,6 @@
           setBackSlide(2);
         });
       }
-
-      sbarDots.forEach(function (dot) {
-        dot.addEventListener('click', function () {
-          var pageIdx = parseInt(dot.getAttribute('data-page'), 10);
-          if (!isNaN(pageIdx)) navigateToPage(pageIdx);
-        });
-      });
 
       // Horizontal touch swipe on back slides
       var backSlidesEl = document.getElementById('backSlides');
