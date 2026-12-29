@@ -2652,13 +2652,42 @@
         }
       }
 
-      function navigateToPage(pageIdx) {
-        if (pageIdx === 0) {
-          flipToFace(false);
+      function switchToFaceInstant(targetBack, targetSlide) {
+        if (isFlipping) return;
+        isBack = targetBack;
+        faceFront.classList.toggle('is-active', !isBack);
+        faceFront.classList.toggle('is-hidden', isBack);
+        faceBack.classList.toggle('is-active', isBack);
+        faceBack.classList.toggle('is-hidden', !isBack);
+        if (targetBack && typeof targetSlide === 'number') {
+          setBackSlide(targetSlide);
         } else {
+          updateNavState();
+        }
+        fitAndroidHeaderTitles();
+      }
+
+      function navigateToPage(pageIdx) {
+        if (isFlipping) return;
+        if (pageIdx === 0) {
+          // Flip only when returning directly from Services; from Gallery or Quote switch cleanly without flipping.
+          if (isBack && activeSlide === 0) {
+            flipToFace(false);
+          } else if (isBack) {
+            switchToFaceInstant(false);
+          }
+        } else if (pageIdx === 1) {
+          // Flip only when going from Home directly to Services.
+          if (!isBack) {
+            flipToFace(true, 0);
+          } else {
+            setBackSlide(0);
+          }
+        } else {
+          // Gallery and Quote pills switch cleanly without flipping from any page.
           var targetSlide = pageIdx - 1;
           if (!isBack) {
-            flipToFace(true, targetSlide);
+            switchToFaceInstant(true, targetSlide);
           } else {
             setBackSlide(targetSlide);
           }
